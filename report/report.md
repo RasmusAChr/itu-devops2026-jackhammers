@@ -14,7 +14,7 @@ header-includes: |
   \renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus.2ex}{\normalfont\fontsize{20}{24}\selectfont\fontseries{b}\selectfont}}
   \renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-3.25ex\@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\fontseries{b}\selectfont}}
   \renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-3.25ex\@plus -1ex \@minus -.2ex}{1ex \@plus .2ex}{\normalfont\fontsize{13}{16}\selectfont\fontseries{b}\selectfont}}
-  \renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{-3.25ex\@plus -1ex \@minus -.2ex}{1em}{\normalfont\fontsize{11}{14}\selectfont\fontseries{b}\selectfont}}
+  \renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{-3.25ex\@plus -1ex \@minus -.2ex}{0.3ex}{\normalfont\fontsize{11}{14}\selectfont\fontseries{b}\selectfont}}
   \makeatother
 
 ---
@@ -262,7 +262,7 @@ Traffic is distributed across two application instances behind an Nginx load bal
 #### Health Checks and Automatic Recovery
 The application container uses a `depends_on` health check against PostgreSQL (`pg_isready`, 10-second interval, 5 retries) before starting, preventing connection errors at boot. All production containers use `restart: unless-stopped`, so the stack recovers automatically from crashes or unplanned reboots (PR [#74](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/74)). 
 
-##### Data Persistence and Horizontal Scaling
+#### Data Persistence and Horizontal Scaling
 The PostgreSQL container stores its data in a mounted volume, that is external to the container. This ensures that our data persists independently of the container lifecycle. Horizontal scaling was demonstrated by adding `app-node-3` to the existing single-node setup, requiring updates to the Nginx upstream config and the CD deployment workflow (PR [#112](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/112)). Infrastructure as Code Python Scripts using the Hetzner Cloud API allow new app server nodes to be provisioned and configured consistently without manual steps (PR [#103](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/103)).
 
 ---
