@@ -293,7 +293,7 @@ This was solved in PR [#8](https://github.com/RonoITU/itu-devops2026-jackhammers
 
 #### March 10 - Scheduled maintenance:
 
-[Issue link](https://github.com/RonoITU/itu-devops2026-jackhammers/issues/41)
+Issue [#41](https://github.com/RonoITU/itu-devops2026-jackhammers/issues/41)
 
 On March 3 we received a Hetzner notice about network maintenance on March 10, 
 which could affect the external volume hosting our database. 
@@ -313,7 +313,7 @@ the network settings tool on the VPS.
 
 #### April 21 - Business Intelligence metrics:
 
-[Issue link](https://github.com/RonoITU/itu-devops2026-jackhammers/issues/101)
+Issue [#101](https://github.com/RonoITU/itu-devops2026-jackhammers/issues/101)
 
 As our production database grew in size, our background routine to update metrics for BI turned out to be severely inefficient. 
 From the graphs on the BI dashboard and stats from the VPS itself, we could tell that the background routine would pin a vCPU core to 100% for 45 minutes to update the metrics once. 
