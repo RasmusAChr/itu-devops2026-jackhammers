@@ -9,11 +9,12 @@ header-includes: |
   \usepackage{booktabs}
   \usepackage{array}
   \usepackage{xcolor}
+  \usepackage{lmodern}
   \makeatletter
-  \renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{-3.25ex\@plus -1ex \@minus -.2ex}{1em}{\normalfont\normalsize\bfseries}}
-  \renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus.2ex}{\normalfont\fontsize{20}{24}\selectfont\bfseries}}
-  \renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-3.25ex\@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\bfseries}}
-  \renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-3.25ex\@plus -1ex \@minus -.2ex}{1ex \@plus .2ex}{\normalfont\fontsize{13}{16}\selectfont\bfseries}}
+  \renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus.2ex}{\normalfont\fontsize{20}{24}\selectfont\fontseries{b}\selectfont}}
+  \renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-3.25ex\@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\fontseries{b}\selectfont}}
+  \renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-3.25ex\@plus -1ex \@minus -.2ex}{1ex \@plus .2ex}{\normalfont\fontsize{13}{16}\selectfont\fontseries{b}\selectfont}}
+  \renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{-3.25ex\@plus -1ex \@minus -.2ex}{1em}{\normalfont\fontsize{11}{14}\selectfont\fontseries{b}\selectfont}}
   \makeatother
 
 ---
