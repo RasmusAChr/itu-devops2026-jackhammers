@@ -340,7 +340,8 @@ Another example, was maintenance challenges involving the move to a smaller Alpi
 
 Prior to this in the BDSA course we had used fundamental and very basic cloud features.
 Trunk based development was chosen style and how we understood and acted as a developer team.
-We had an ASP.NET Core app using SQLite, that acted as one monolith and we were only able to deploy as an Azure App Service.
+In terms of infrasture we knew how to deploy an ASP.NET Core app using SQLite, that acted as one monolith.
+At the time we only understood platform as a service and was therefor only able to deploy as an Azure App Service.
 The Azure App Sevice did many DevOps tasks, which we didn't at the time understood in background, abstraced away from us.
 
 This time around our we stepped up our game and were now able to deploy the system archiecture ourselve.
