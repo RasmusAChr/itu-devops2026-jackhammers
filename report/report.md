@@ -316,7 +316,7 @@ the network settings tool on the VPS.
 Issue [#101](https://github.com/RonoITU/itu-devops2026-jackhammers/issues/101)
 
 As our production database grew in size, our background routine to update metrics for BI turned out to be severely inefficient. 
-From the graphs on the BI dashboard and stats from the VPS itself, we could tell that the background routine would pin a vCPU core to 100% for 45 minutes to update the metrics once. 
+It reached the point where the background routine would pin a vCPU core to 100% for 45 minutes to update the metrics once. 
 As a first measure, we made it possible to disable metrics for replica app containers (PR [#102](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/102)). 
 Then on a slightly longer term, we refactored the background routine to have a more acceptable computational complexity (PR [#105](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/105)). 
 
@@ -333,10 +333,22 @@ The biggest maintenance challenges encountered concerned surrounding systems int
 Another example, was maintenance challenges involving the move to a smaller Alpine-based runtime image for deployment (PR [#46](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/46)). This improved deployment size, but introduced maintenance issues around certificates, root access and timezone data (PR [#48](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/48)).
 
 ### 3.4 DevOps Reflection
-*Author(s): *
+*Author(s): Jacob Sponholtz
 
 <!-- Reflect on the "DevOps" style of your work. What did you do differently compared to
      previous development projects? What worked well and what did not? -->
+
+All of us authors has taken the former class of BDSA also by the teacher Helge.
+Prior to this course we had used fundemental and very basic cloud features.
+We had an ASP.NET Core app using SQLite, that acted as one monolith and we were only able to deploy as an Azure App Service.
+The Azure App Sevice did many DevOps tasks, which we didn't at the time understood in background, abstraced away from us.
+
+This time around our we stepped up our game and were now able to deploy the system archiecture ourselve.
+The same underlying twitter clone, were now deployed to a VPS that contained the Postgress database, the Nxginx reverse proxy and Prometheus data collector.
+This archiecture even allowed for another server instance to collect and contain all of the Prometheus data and made it accessable via Grafana, Loki and Promtail.
+Even scaleablility was in thoughprocess was more serves could be incorporated into the archiecture.
+This not only illustrates the giant leap but also the learning of the individuel compontents that in collaboration constitutes the system.
+
 
 ---
 
