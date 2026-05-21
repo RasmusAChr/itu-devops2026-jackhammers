@@ -285,27 +285,35 @@ This was solved in PR [#8](https://github.com/RonoITU/itu-devops2026-jackhammers
 
 [Issue link](https://github.com/RonoITU/itu-devops2026-jackhammers/issues/41)
 
-On March 3 we received a scheduled maintenance notice from Hetzner. 
-Due on march 10th, scheduled network equipment maintenance could cause problems for the connection to the external volume containing the database. 
-Our first idea was to migrate the application to another VPS instance. However, we could not setup the floating IP and DNS reconfiguration in time. 
-We were able to run on the existing VPS during the maintenance window by moving the database onto it from the external volume. 
-After this incident, we setup a floating IP address to have the option to redirect traffic for future responses. 
+On March 3 we received a Hetzner notice about network maintenance on March 10, 
+which could affect the external volume hosting our database. 
+We first planned to migrate the application to another VPS, 
+but couldn’t configure the floating IP and DNS in time. 
+Instead, we moved the database from the external volume to the existing VPS and ran there during the maintenance. 
+Afterwards, we set up a floating IP to allow for traffic redirection at short notice.
 
 #### March 26 - Network configuration:
 
-After initially refactoring our infrastructure to use a floating IP address, 
-we had a couple of incidents where the VPS would drop the floating IP address on network settings updates coming from Hetzner. 
-The floating IP was not correctly setup for persistence. The app would not crash, but the drop in traffic was detectable in the monitoring. 
-After a second incident on April 11, we followed instructions to setup the floating IP address correctly in Netplan, the network settings tool for our VPS. 
+After refactoring our infrastructure to use a floating IP, 
+we had incidents where Hetzner network updates caused the VPS to drop 
+the floating IP because it wasn’t configured persistently. 
+The app was running, but the monitoring showed traffic drops. 
+After a second incident on April 11, we correctly configured the floating IP in Netplan, 
+the network settings tool on the VPS.
 
 #### April 21 - Business Intelligence metrics:
 
 [Issue link](https://github.com/RonoITU/itu-devops2026-jackhammers/issues/101)
 
-As our production database grew in size, our background routine to update metrics for BI turned out to be severely inefficient. 
-From the graphs on the BI dashboard and stats from the VPS itself, we could tell that the background routine would pin a vCPU core to 100% for 45 minutes to update the metrics once. 
-As a first measure, we made it possible to disable metrics for replica app containers [PR link](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/102). 
-Then on a slightly longer term, we refactored the background routine to have a more acceptable computational complexity [PR link](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/105). 
+As our production database grew in size, our background routine to update metrics 
+for BI turned out to be severely inefficient. 
+From the graphs on the BI dashboard and stats from the VPS itself, 
+we could tell that the background routine would pin a vCPU core 
+to 100% for 45 minutes to update the metrics once. 
+As a first measure, we made it possible to disable metrics for 
+replica app containers [PR link](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/102). 
+Then on a slightly longer term, we refactored the background routine to 
+have a more acceptable computational complexity [PR link](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/105). 
 
 ### 3.3 Maintenance
 *Author(s):* Jakob Sønder
