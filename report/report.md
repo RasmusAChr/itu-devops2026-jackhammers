@@ -285,7 +285,10 @@ After a second incident on April 11, we followed instructions to setup the float
 
 [Issue link](https://github.com/RonoITU/itu-devops2026-jackhammers/issues/101)
 
-As our production database grew in size, our background routine to update metrics for BI turned out to be severely inefficient. From the graphs on the BI dashboard and stats from the VPS itself, we could tell that the background routine would pin a vCPU core to 100% for 45 minutes to update the metrics once. As a first measure, we made it possible to disable metrics for replica app containers [PR link](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/102). Then on a slightly longer term, we refactored the background routine to have a more acceptable computational complexity [PR link](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/105). 
+As our production database grew in size, our background routine to update metrics for BI turned out to be severely inefficient. 
+From the graphs on the BI dashboard and stats from the VPS itself, we could tell that the background routine would pin a vCPU core to 100% for 45 minutes to update the metrics once. 
+As a first measure, we made it possible to disable metrics for replica app containers [PR link](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/102). 
+Then on a slightly longer term, we refactored the background routine to have a more acceptable computational complexity [PR link](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/105). 
 
 ### 3.3 Maintenance
 *Author(s):* Jakob Sønder
@@ -323,7 +326,10 @@ Another example, was maintenance challenges involving the move to a smaller Alpi
 
 ## Appendix A. Cloud costs
 
-With Hetzner Cloud we will have spent around € 75,- including the 25% VAT. Spanning from the beginning with a single cost-optimized VPS, until the end of the simulation with 3 VPS instances including slightly higher-tier instances. Apart from provisioning enough servers to demonstrate replication of the database and app service, we had to scale up our primary server (`devops-serv1`) as the combined load from clients and BI requests on the database increased. 
+With Hetzner Cloud we will have spent around € 75,- including the 25% VAT. 
+Spanning from the beginning with a single cost-optimized VPS, until the end of the simulation with 3 VPS instances including slightly higher-tier instances. 
+Apart from provisioning enough servers to demonstrate replication of the database and app service, 
+we had to scale up our primary server (`devops-serv1`) as the combined load from clients and BI requests on the database increased. 
 
 | Feb    | Mar     | Apr     | May     |
 |--------|---------|---------|---------|
