@@ -259,21 +259,36 @@ Logs are collected from Docker containers on each VPS using Loki and Prometheus.
 This was solved in PR [#8](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/8). We wanted to prepare for the possibility of a production setup, where multiple containers or applications can connect to the same database over a network. The biggest challenge was that earlier EF Core migrations were created for SQLite specifically. This meant migrations had to start over. Since the switch was done before production, major issues were avoided (see [docs](https://github.com/RonoITU/itu-devops2026-jackhammers/blob/main/docs/Switch-to-postgres.md) for solution considerations, if we had been in production).
 
 ### 3.2 Operation
-*Author(s): *
+*Author(s): Ronas Olsen*
 
 <!-- Describe the biggest operational challenges and how they were resolved.
      Link to relevant incidents, runbooks, or monitoring alerts. -->
 
-**Running costs**
+#### March 10 - Scheduled maintenance:
 
-With Hetzner Cloud we will have spent around € 75,- including the 25% VAT. Spanning from the beginning with a single cost-optimized VPS, until the end of the simulation with 3 VPS instances including slightly higher-tier instances. Apart from provisioning enough servers to demonstrate replication of the database and app service, we had to scale up our primary server (`devops-serv1`) as the combined load from clients and BI requests on the database increased. 
+[Issue link](https://github.com/RonoITU/itu-devops2026-jackhammers/issues/41)
 
-| Feb    | Mar     | Apr     | May     |
-|--------|---------|---------|---------|
-| € 2.69 | € 14.71 | € 26.76 | € 30.63 |
-| Start of sim with 2 vCPU cost-optimal | Scale app to 4 vCPU, monitoring VPS 2 vCPU cost-optimal, floating IP | Replica instance with 2 vCPU regular tier, general price increases on Hetzner | Full month cloud cost |
+On March 3 we received a scheduled maintenance notice from Hetzner. 
+Due on march 10th, scheduled network equipment maintenance could cause problems for the connection to the external volume containing the database. 
+Our first idea was to migrate the application to another VPS instance. However, we could not setup the floating IP and DNS reconfiguration in time. 
+We were able to run on the existing VPS during the maintenance window by moving the database onto it from the external volume. 
+After this incident, we setup a floating IP address to have the option to redirect traffic for future responses. 
 
+#### March 26 - Network configuration:
 
+After initially refactoring our infrastructure to use a floating IP address, 
+we had a couple of incidents where the VPS would drop the floating IP address on network settings updates coming from Hetzner. 
+The floating IP was not correctly setup for persistence. The app would not crash, but the drop in traffic was detectable in the monitoring. 
+After a second incident on April 11, we followed instructions to setup the floating IP address correctly in Netplan, the network settings tool for our VPS. 
+
+#### April 21 - Business Intelligence metrics:
+
+[Issue link](https://github.com/RonoITU/itu-devops2026-jackhammers/issues/101)
+
+As our production database grew in size, our background routine to update metrics for BI turned out to be severely inefficient. 
+From the graphs on the BI dashboard and stats from the VPS itself, we could tell that the background routine would pin a vCPU core to 100% for 45 minutes to update the metrics once. 
+As a first measure, we made it possible to disable metrics for replica app containers [PR link](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/102). 
+Then on a slightly longer term, we refactored the background routine to have a more acceptable computational complexity [PR link](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/105). 
 
 ### 3.3 Maintenance
 *Author(s):* Jakob Sønder
@@ -308,3 +323,15 @@ Another example, was maintenance challenges involving the move to a smaller Alpi
  
 <!-- Did the tools speed up your work? Did they introduce errors or bad
      practices that you had to fix? What would you do differently? -->
+
+## Appendix A. Cloud costs
+
+With Hetzner Cloud we will have spent around € 75,- including the 25% VAT. 
+Spanning from the beginning with a single cost-optimized VPS, until the end of the simulation with 3 VPS instances including slightly higher-tier instances. 
+Apart from provisioning enough servers to demonstrate replication of the database and app service, 
+we had to scale up our primary server (`devops-serv1`) as the combined load from clients and BI requests on the database increased. 
+
+| Feb    | Mar     | Apr     | May     |
+|--------|---------|---------|---------|
+| € 2.69 | € 14.71 | € 26.76 | € 30.63 |
+| Start of sim with 2 vCPU cost-optimal | Scale app to 4 vCPU, monitoring VPS 2 vCPU cost-optimal, floating IP | Replica instance with 2 vCPU regular tier, general price increases on Hetzner | Full month cloud cost |
