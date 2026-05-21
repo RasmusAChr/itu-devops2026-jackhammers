@@ -4,34 +4,62 @@ header-includes: |
   \floatplacement{figure}{H}
   \setlength{\LTleft}{0pt}
   \setlength{\LTright}{\fill}
+  \usepackage{graphicx}
+  \usepackage{geometry}
+  \usepackage{booktabs}
+  \usepackage{array}
+  \usepackage{xcolor}
 
 ---
 
-# ITU-MiniTwit — BSc DevOps, Software Evolution and Software Maintenance
-
-**Group:** `BSc_group_m`  
-**Repository:** `https://github.com/RonoITU/itu-devops2026-jackhammers`  
-**Issue tracker:** `https://github.com/RonoITU/itu-devops2026-jackhammers/issues`  
-**Monitoring dashboard:** `http://178.104.27.224:3000/d/chirp-aspnet-001/windysquirrels-monitoring-dashboard`  
-**Logging dashboard:** `http://178.104.27.224:3000/d/app-logging-dashboard/windysquirrels-logging-dashboard`  
-
-
 ```{=latex}
-\setlength{\LTleft}{\fill}
-\setlength{\LTright}{\fill}
-```
+\begin{titlepage}
+  \newgeometry{margin=2.5cm}
+  \centering
 
-| Name | ITU ID |
-|:------|:--------|
-| Christian Philip Jørgensen | chpj@itu.dk |
-| Jakob Sønder | jakso@itu.dk |
-| Jacob Sponholtz | spon@itu.dk |
-| Ronas Jacob Coban Olsen | rono@itu.dk |
-| Rasmus Alexander Christiansen | ralc@itu.dk |
+  % ITU Logo
+  \includegraphics[width=0.45\textwidth]{images/ITUlogo.jpg}
 
-```{=latex}
-\setlength{\LTleft}{0pt}
-\setlength{\LTright}{\fill}
+  \vspace{1.5cm}
+
+  % Course name
+  {\LARGE\bfseries BSc DevOps, Software Evolution\\[0.3em]and Software Maintenance}
+
+  \vspace{0.4cm}
+  \noindent\rule{\textwidth}{0.8pt}
+  \vspace{0.4cm}
+
+  % Course code
+  {\large BSDSESM1KU}
+
+  \vspace{0.3cm}
+
+  % Date
+  {\large May 2025}
+
+  \vspace{1.8cm}
+
+  {\large Exam assignment by:}
+
+  \vspace{0.6cm}
+
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Name} & \textbf{ITU ID} \\
+    \midrule
+    Christian Philip Jørgensen & chpj@itu.dk \\
+    Jakob Sønder               & jakso@itu.dk \\
+    Jacob Sponholtz            & spon@itu.dk \\
+    Ronas Jacob Coban Olsen    & rono@itu.dk \\
+    Rasmus Alexander Christiansen & ralc@itu.dk \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.6cm}
+  {\large \textbf{Group:} \texttt{BSc\_group\_m}}
+
+  \restoregeometry
+\end{titlepage}
 ```
 
 ```{=latex}
