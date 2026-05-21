@@ -22,10 +22,10 @@ jobs:
       - name: Build PDF
         run: |
           mkdir -p report/build
-          pandoc report/report.md \
+          cd report && pandoc report.md \
             --from markdown \
             --to pdf \
-            --output report/build/BSc_group_m.pdf \
+            --output build/BSc_group_m.pdf \
             --pdf-engine=xelatex \
             --resource-path=report \
             -V geometry:margin=2.5cm \
