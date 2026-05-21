@@ -9,9 +9,9 @@ header-includes: |
   \usepackage{booktabs}
   \usepackage{array}
   \usepackage{xcolor}
-  \usepackage{titlesec}
-  \titleformat{\paragraph}[block]{\normalfont\normalsize\bfseries}{\theparagraph}{1em}{}
-  \titlespacing*{\paragraph}{0pt}{3.25ex plus 1ex minus .2ex}{1em}
+  \makeatletter
+  \renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{-3.25ex\@plus -1ex \@minus -.2ex}{1em}{\normalfont\normalsize\bfseries}}
+  \makeatother
 
 ---
 
