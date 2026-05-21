@@ -333,7 +333,7 @@ The biggest maintenance challenges encountered concerned surrounding systems int
 Another example, was maintenance challenges involving the move to a smaller Alpine-based runtime image for deployment (PR [#46](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/46)). This improved deployment size, but introduced maintenance issues around certificates, root access and timezone data (PR [#48](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/48)).
 
 ### 3.4 DevOps Reflection
-*Author(s): Jacob Sponholtz
+*Author(s): Jacob Sponholtz*
 
 <!-- Reflect on the "DevOps" style of your work. What did you do differently compared to
      previous development projects? What worked well and what did not? -->
