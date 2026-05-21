@@ -314,8 +314,8 @@ After a second incident on April 11, we followed instructions to setup the float
 
 As our production database grew in size, our background routine to update metrics for BI turned out to be severely inefficient. 
 From the graphs on the BI dashboard and stats from the VPS itself, we could tell that the background routine would pin a vCPU core to 100% for 45 minutes to update the metrics once. 
-As a first measure, we made it possible to disable metrics for replica app containers [PR link](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/102). 
-Then on a slightly longer term, we refactored the background routine to have a more acceptable computational complexity [PR link](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/105). 
+As a first measure, we made it possible to disable metrics for replica app containers (PR [#102](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/102)). 
+Then on a slightly longer term, we refactored the background routine to have a more acceptable computational complexity (PR [#105](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/105)). 
 
 ### 3.3 Maintenance
 *Author(s): Jakob Sønder*
