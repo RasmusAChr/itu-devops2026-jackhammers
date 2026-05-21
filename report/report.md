@@ -148,7 +148,7 @@ The diagram below illustrates the relationships between the key technologies acr
 
 The current state of the system is assessed through two static analysis tools integrated into the CI pipeline: SonarCloud and Codacy. Both run automatically on every pull request. Rather than blocking merges on quality gate failure (`continue-on-error: true` in the pipeline), the team has deliberately prioritised visibility over enforcement - the goal being that issues are made transparent and trackable, not that velocity is sacrificed to a strict gate.
 
-**SonarCloud**
+#### SonarCloud
 
 SonarCloud provides a continuous quality assessment of the codebase across security, reliability, maintainability, coverage, and duplications.
 
@@ -164,7 +164,7 @@ The Issues view illustrates what this visibility looks like in practice:
 
 SonarCloud surfaces concrete, prioritised issues directly tied to source locations - for example, flagging that `AuthorDTO` in `src/Chirp.Core/DTOs/AuthorDTO.cs` should be renamed to `AuthorDto` to conform to Pascal case naming conventions. Before static analysis was introduced, issues like this existed in the codebase but were invisible. They are now explicit, categorised by severity, and can be worked through systematically.
 
-**Codacy**
+#### Codacy
 
 Codacy runs as a secondary static analysis tool in the CI pipeline alongside SonarCloud, providing an independent second opinion on code quality. It does not currently expose a public dashboard, but its results are available in the pipeline logs on every run.
 
@@ -232,12 +232,15 @@ Logs are collected from Docker containers on each VPS using Loki and Prometheus.
      (e.g. secrets management, network policies, dependency scanning, HTTPS, least-privilege). -->
 
 #### Injecting Production Credentials at Runtime
+
 Production credentials are managed exclusively through GitHub Secrets. The CD workflow injects PostgreSQL credentials into a `.env` file on the server at deploy time, replacing an earlier approach where credentials were hardcoded in configuration files (PR [#45](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/45)). The application's `appsettings.Production.json` was cleared of any hardcoded connection strings, making environment variables the single authoritative source.
 
 #### Network-level Isolation and TLS Termination
+
 Network-level isolation is layered across the stack. PostgreSQL is bound exclusively to the VPN interface (`10.0.0.3:5432`) and is never exposed on a public address (PR [#99](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/99)). The `/metrics` endpoint is restricted by Nginx to the VPN subnet (`10.0.0.0/28`), preventing external clients from being able to reach it (PR [#58](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/58)). All public traffic is TLS-terminated at Nginx using Let's Encrypt certificates, with HTTP unconditionally redirected to HTTPS (PR [#51](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/51)).
 
 #### Image Hardening
+
 The production Docker image uses a multi-stage build: an SDK stage for building and publishing, and a minimal Alpine runtime stage for deployment. This reduces the attack surface of the deployed container by excluding build tooling from the final image (PR [#46](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/46)). SonarCloud runs on every pull request and flags security hotspots for review. One such hotspot led directly to a Dockerfile fix where the entire source directory was being copied into the published output instead of only the relevant files (PR [#96](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/96)).
 
 ### 2.5 Availability and Scaling
@@ -247,12 +250,15 @@ The production Docker image uses a multi-stage build: an SDK stage for building 
      (e.g. load balancing, horizontal scaling, health checks, rolling deployments). -->
 
 #### Load Balancing and Failover  
+
 Traffic is distributed across two application instances behind an Nginx load balancer. `app-node-3` carries the majority of requests (`weight=2`), while the primary node `devops-serv1` handles the remainder (`weight=1`). Nginx is configures with `max_fails=2` and `fail_timeout=30s` on each upstream entry, so a failing node is automatically removed from rotation until it recovers (PR [#112](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/112), [#51](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/51)).
 
 #### Health Checks and Automatic Recovery
+
 The application container uses a `depends_on` health check against PostgreSQL (`pg_isready`, 10-second interval, 5 retries) before starting, preventing connection errors at boot. All production containers use `restart: unless-stopped`, so the stack recovers automatically from crashes or unplanned reboots (PR [#74](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/74)). 
 
 ##### Data Persistence and Horizontal Scaling
+
 The PostgreSQL container stores its data in a mounted volume, that is external to the container. This ensures that our data persists independently of the container lifecycle. Horizontal scaling was demonstrated by adding `app-node-3` to the existing single-node setup, requiring updates to the Nginx upstream config and the CD deployment workflow (PR [#112](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/112)). Infrastructure as Code Python Scripts using the Hetzner Cloud API allow new app server nodes to be provisioned and configured consistently without manual steps (PR [#103](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/103)).
 
 ---
@@ -354,3 +360,6 @@ we had to scale up our primary server (`devops-serv1`) as the combined load from
 |--------|---------|---------|---------|
 | € 2.69 | € 14.71 | € 26.76 | € 30.63 |
 | Start of sim with 2 vCPU cost-optimal | Scale app to 4 vCPU, monitoring VPS 2 vCPU cost-optimal, floating IP | Replica instance with 2 vCPU regular tier, general price increases on Hetzner | Full month cloud cost |
+
+## Appendix B. Local execution of test suite in JetBrains Rider
+![Shows local execution of test suite](./images/tests-in_rider.png)
