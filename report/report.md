@@ -338,21 +338,18 @@ Another example, was maintenance challenges involving the move to a smaller Alpi
 <!-- Reflect on the "DevOps" style of your work. What did you do differently compared to
      previous development projects? What worked well and what did not? -->
 
-Prior to this in the BDSA course we had used fundamental and very basic cloud features.
-Trunk based development was the chosen style and how we understood and acted as a developer team.
-In terms of infrasture we knew how to deploy an ASP.NET Core app using SQLite, that acted as one monolith.
-At the time we only understood platform as a service and was therefor only able to deploy as an Azure App Service.
-The Azure App Sevice did many DevOps tasks, which we didn't at the time understood in background, abstraced away from us.
+In previous development projects, our processes related to the management of infrastructure and the stages of development were far more limited.
+Infrastructure would consist of a pre-made app platform and a system of trunk based development, in some cases with automated deployment to the platform.
+A lot of case specific knowledge on how to use and maintain or refactor the app would be lost to time, to the peril of the product owner and end users.
 
-This time around our we stepped up our game and were now able to deploy the system archiecture ourselve.
-The same underlying twitter clone, were now deployed to a VPS that contained a Postgress database, a Nxginx reverse proxy and a Prometheus data collector.
-This archiecture even allowed for another server instance to collect and contain all of the Prometheus data and made it accessable via Grafana, Loki and Promtail.
-Even scaleablility was in thoughprocess and if demand required it, more serves could be incorporated into the archiecture.
-This not only illustrates the giant leap but also the learning of each individuel compontents that in collaboration constitutes the system.
+For the DevOps course, we have started from the ground up in terms of being able to deploy, monitor, and recover the application in consistent ways.
+We have taken a step forward in provisioning and codifying the infrastructure from the ground up.
+We have made architectural decisions in anticipation of our needs, in ways that are far more flexible than what is given on pre-made platforms; and we have created a semi-automated release and deployment process that embeds a lot of the quality assurance required to work confidently and continuously as a team.
 
-Worth mentioning is how the version control in our development process has improved.
-This time around with made use of a version file, located in the root of the project.
-This file was part of the GitFlow branching stragtegy, which proved better than direct commit tagging in Git.
+The biggest operational lesson has been that the effort towards Infrastructure as Code, the composition of services and continuous monitoring, pays off with lower technical debt, better reliability, stronger security, and higher confidence in the end product.
+Several of the operational incidents we experienced during the simulation could to some extent have been eliminated or resolved faster by even stronger adherence to or experience with DevOps.
+
+In conclusion, we have built a solid foundational experience that will enable us to handle the maintenance, evolution, and deployment of a wide range of software and infrastructure projects.
 
 ---
 
