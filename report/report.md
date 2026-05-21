@@ -316,7 +316,7 @@ the network settings tool on the VPS.
 Issue [#101](https://github.com/RonoITU/itu-devops2026-jackhammers/issues/101)
 
 As our production database grew in size, our background routine to update metrics for BI turned out to be severely inefficient. 
-From the graphs on the BI dashboard and stats from the VPS itself, we could tell that the background routine would pin a vCPU core to 100% for 45 minutes to update the metrics once. 
+It reached the point where the background routine would pin a vCPU core to 100% for 45 minutes to update the metrics once. 
 As a first measure, we made it possible to disable metrics for replica app containers (PR [#102](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/102)). 
 Then on a slightly longer term, we refactored the background routine to have a more acceptable computational complexity (PR [#105](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/105)). 
 
@@ -333,10 +333,23 @@ The biggest maintenance challenges encountered concerned surrounding systems int
 Another example, was maintenance challenges involving the move to a smaller Alpine-based runtime image for deployment (PR [#46](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/46)). This improved deployment size, but introduced maintenance issues around certificates, root access and timezone data (PR [#48](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/48)).
 
 ### 3.4 DevOps Reflection
-*Author(s): *
+*Author(s): Jacob Sponholtz
 
 <!-- Reflect on the "DevOps" style of your work. What did you do differently compared to
      previous development projects? What worked well and what did not? -->
+
+In previous development projects, our processes related to the management of infrastructure and the stages of development were far more limited.
+Infrastructure would consist of a pre-made app platform and a system of trunk based development, in some cases with automated deployment to the platform.
+A lot of case specific knowledge on how to use and maintain or refactor the app would be lost to time, to the peril of the product owner and end users.
+
+For the DevOps course, we have started from the ground up in terms of being able to deploy, monitor, and recover the application in consistent ways.
+We have taken a step forward in provisioning and codifying the infrastructure from the ground up.
+We have made architectural decisions in anticipation of our needs, in ways that are far more flexible than what is given on pre-made platforms; and we have created a semi-automated release and deployment process that embeds a lot of the quality assurance required to work confidently and continuously as a team.
+
+The biggest operational lesson has been that the effort towards Infrastructure as Code, the composition of services and continuous monitoring, pays off with lower technical debt, better reliability, stronger security, and higher confidence in the end product.
+Several of the operational incidents we experienced during the simulation could to some extent have been eliminated or resolved faster by even stronger adherence to or experience with DevOps.
+
+In conclusion, we have built a solid foundational experience that will enable us to handle the maintenance, evolution, and deployment of a wide range of software and infrastructure projects.
 
 ---
 
