@@ -351,7 +351,7 @@ This not only illustrates the giant leap but also the learning of each individue
 
 Worth mentioning is how the version control in our development process has improved.
 This time around with made use of a version file, located in the root of the project.
-This file was 
+This file was part of the GitFlow branching stragtegy, which proved better than direct commit tagging in Git.
 
 ---
 
