@@ -344,10 +344,11 @@ We had an ASP.NET Core app using SQLite, that acted as one monolith and we were 
 The Azure App Sevice did many DevOps tasks, which we didn't at the time understood in background, abstraced away from us.
 
 This time around our we stepped up our game and were now able to deploy the system archiecture ourselve.
-The same underlying twitter clone, were now deployed to a VPS that contained the Postgress database, the Nxginx reverse proxy and Prometheus data collector.
+The same underlying twitter clone, were now deployed to a VPS that contained a Postgress database, a Nxginx reverse proxy and a Prometheus data collector.
 This archiecture even allowed for another server instance to collect and contain all of the Prometheus data and made it accessable via Grafana, Loki and Promtail.
-Even scaleablility was in thoughprocess was more serves could be incorporated into the archiecture.
-This not only illustrates the giant leap but also the learning of the individuel compontents that in collaboration constitutes the system.
+Even scaleablility was in thoughprocess and if demand required it, more serves could be incorporated into the archiecture.
+This not only illustrates the giant leap but also the learning of each individuel compontents that in collaboration constitutes the system.
+
 
 
 ---
