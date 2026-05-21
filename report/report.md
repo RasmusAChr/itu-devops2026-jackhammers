@@ -231,13 +231,13 @@ Logs are collected from Docker containers on each VPS using Loki and Prometheus.
 <!-- Briefly describe the measures taken to security-harden your system
      (e.g. secrets management, network policies, dependency scanning, HTTPS, least-privilege). -->
 
-**Injecting Production Credentials at Runtime**
-Production credentials are managed exclusively through GitHub Secrets. The CD workflow injects PostgreSQL credentials into a `.env` file on the server at deploy time, replacing an ealier approach where credentials were hardcoded in configuration files (PR [#45](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/45)). The application's `appsettings.Production.json` was cleared of any hardcoded connection strings, making environment variables the single authoritative source.
+#### Injecting Production Credentials at Runtime
+Production credentials are managed exclusively through GitHub Secrets. The CD workflow injects PostgreSQL credentials into a `.env` file on the server at deploy time, replacing an earlier approach where credentials were hardcoded in configuration files (PR [#45](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/45)). The application's `appsettings.Production.json` was cleared of any hardcoded connection strings, making environment variables the single authoritative source.
 
-**Network-level Isolation and TLS Termination**
-Network-level isolation is layered across the stack. PostgreSQL is bound exclusively to the VPN interface (`10.0.0.3:5432`) and is never exposed on a public address (PR [#99](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/99)). The `/metrics` endpoint is restricted by Nginx to the VPN subnet (`10.0.0.0/28`), preventing external clients from being able to reach it (PR [#58](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/58)). All public traffic is TLS-terminated at Nginx using Let's Encrypt certificates, with HTTP uncondiitionally redirected to HTTPS (PR [#51](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/51)).
+#### Network-level Isolation and TLS Termination
+Network-level isolation is layered across the stack. PostgreSQL is bound exclusively to the VPN interface (`10.0.0.3:5432`) and is never exposed on a public address (PR [#99](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/99)). The `/metrics` endpoint is restricted by Nginx to the VPN subnet (`10.0.0.0/28`), preventing external clients from being able to reach it (PR [#58](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/58)). All public traffic is TLS-terminated at Nginx using Let's Encrypt certificates, with HTTP unconditionally redirected to HTTPS (PR [#51](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/51)).
 
-**Image Hardening**
+#### Image Hardening
 The production Docker image uses a multi-stage build: an SDK stage for building and publishing, and a minimal Alpine runtime stage for deployment. This reduces the attack surface of the deployed container by excluding build tooling from the final image (PR [#46](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/46)). SonarCloud runs on every pull request and flags security hotspots for review. One such hotspot led directly to a Dockerfile fix where the entire source directory was being copied into the published output instead of only the relevant files (PR [#96](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/96)).
 
 ### 2.5 Availability and Scaling
