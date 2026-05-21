@@ -349,7 +349,9 @@ This archiecture even allowed for another server instance to collect and contain
 Even scaleablility was in thoughprocess and if demand required it, more serves could be incorporated into the archiecture.
 This not only illustrates the giant leap but also the learning of each individuel compontents that in collaboration constitutes the system.
 
-
+Worth mentioning is how the version control in our development process has improved.
+This time around with made use of a version file, located in the root of the project.
+This file was 
 
 ---
 
