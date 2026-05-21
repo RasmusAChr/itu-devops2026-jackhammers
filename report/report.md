@@ -9,6 +9,13 @@ header-includes: |
   \usepackage{booktabs}
   \usepackage{array}
   \usepackage{xcolor}
+  \usepackage{lmodern}
+  \makeatletter
+  \renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus.2ex}{\normalfont\fontsize{20}{24}\selectfont\fontseries{b}\selectfont}}
+  \renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-3.25ex\@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}{\normalfont\fontsize{16}{20}\selectfont\fontseries{b}\selectfont}}
+  \renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-3.25ex\@plus -1ex \@minus -.2ex}{1ex \@plus .2ex}{\normalfont\fontsize{13}{16}\selectfont\fontseries{b}\selectfont}}
+  \renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{-3.25ex\@plus -1ex \@minus -.2ex}{0.3ex}{\normalfont\fontsize{11}{14}\selectfont\fontseries{b}\selectfont}}
+  \makeatother
 
 ---
 
@@ -68,7 +75,7 @@ header-includes: |
 ## 1. System's Perspective
 
 ### 1.1 Design and Architecture
-*Author(s):* Rasmus Alexander Christiansen
+*Author(s): Rasmus Alexander Christiansen*
 
 This section describes the overall system architecture of MiniTwit, including how the application is structured, deployed, and monitored. The diagram above provides a visual overview of the components and their interactions across the infrastructure.
 
@@ -83,7 +90,7 @@ MiniTwit is deployed across three Hetzner Cloud VPS nodes connected via a virtua
 **devops-serv2 (10.0.0.2)** is dedicated to observability. Prometheus scrapes the /metrics endpoint on devops-serv1 every five seconds and stores the resulting time-series data. Loki aggregates the structured log streams pushed by the Promtail agents on devops-serv1 and app-node-3. Grafana provides dashboards over both data sources using PromQL for metrics and LogQL for logs.  
 
 ### 1.2 Dependencies
-*Author(s):* Rasmus Alexander Christiansen
+*Author(s): Rasmus Alexander Christiansen*
 
 The diagram below illustrates the relationships between the key technologies across all layers of the system. Not every dependency is shown - minor libraries and transitive dependencies are omitted for clarity. A full list with descriptions is provided in the tables below the diagram.
 
@@ -144,11 +151,11 @@ The diagram below illustrates the relationships between the key technologies acr
 
 
 ### 1.3 Current State of the System
-*Author(s):* Rasmus Alexander Christiansen
+*Author(s): Rasmus Alexander Christiansen*
 
 The current state of the system is assessed through two static analysis tools integrated into the CI pipeline: SonarCloud and Codacy. Both run automatically on every pull request. Rather than blocking merges on quality gate failure (`continue-on-error: true` in the pipeline), the team has deliberately prioritised visibility over enforcement - the goal being that issues are made transparent and trackable, not that velocity is sacrificed to a strict gate.
 
-**SonarCloud**
+#### SonarCloud
 
 SonarCloud provides a continuous quality assessment of the codebase across security, reliability, maintainability, coverage, and duplications.
 
@@ -164,7 +171,7 @@ The Issues view illustrates what this visibility looks like in practice:
 
 SonarCloud surfaces concrete, prioritised issues directly tied to source locations - for example, flagging that `AuthorDTO` in `src/Chirp.Core/DTOs/AuthorDTO.cs` should be renamed to `AuthorDto` to conform to Pascal case naming conventions. Before static analysis was introduced, issues like this existed in the codebase but were invisible. They are now explicit, categorised by severity, and can be worked through systematically.
 
-**Codacy**
+#### Codacy
 
 Codacy runs as a secondary static analysis tool in the CI pipeline alongside SonarCloud, providing an independent second opinion on code quality. It does not currently expose a public dashboard, but its results are available in the pipeline logs on every run.
 
@@ -173,7 +180,7 @@ Codacy runs as a secondary static analysis tool in the CI pipeline alongside Son
 ## 2. Process' Perspective
 
 ### 2.1 CI/CD Pipeline
-*Author(s): Ronas Olsen and Jacob Sponholtz
+*Author(s): Ronas Olsen and Jacob Sponholtz*
 
 <!-- Describe and illustrate all stages and tools in your CI/CD pipeline, including how
      code is built, tested, and deployed/released to production.
@@ -204,7 +211,7 @@ Github then connects to the server via ssh to recreate and restart the container
 Finally the CD action will tag the release with version number, and create a new release on GitHub.
 
 ### 2.2 Monitoring
-*Author(s): Ronas Olsen, Jacob Sponholtz and Rasmus Alexander Christiansen
+*Author(s): Ronas Olsen, Jacob Sponholtz and Rasmus Alexander Christiansen*
 
 System monitoring is based on Prometheus and Grafana. 
 Prometheus collects metrics from app containers over the VPN. 
@@ -219,7 +226,7 @@ In the BI dashboard, the hightlights are a top 10 most followed, total users ver
      (metrics, alerts, dashboards, tools used — e.g. Prometheus, Grafana). -->
 
 ### 2.3 Logging
-*Author(s): Ronas Olsen, Jacob Sponholtz and Rasmus Alexander Christiansen
+*Author(s): Ronas Olsen, Jacob Sponholtz and Rasmus Alexander Christiansen*
 
 <!-- Describe what you log in your system, how logs are collected, aggregated,
      and queried (e.g. ELK stack, Loki/Grafana, Fluentd). -->
@@ -232,16 +239,19 @@ Logs are collected from Docker containers on each VPS using Loki and Prometheus.
      (e.g. secrets management, network policies, dependency scanning, HTTPS, least-privilege). -->
 
 #### Injecting Production Credentials at Runtime
+
 Production credentials are managed exclusively through GitHub Secrets. The CD workflow injects PostgreSQL credentials into a `.env` file on the server at deploy time, replacing an earlier approach where credentials were hardcoded in configuration files (PR [#45](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/45)). The application's `appsettings.Production.json` was cleared of any hardcoded connection strings, making environment variables the single authoritative source.
 
 #### Network-level Isolation and TLS Termination
+
 Network-level isolation is layered across the stack. PostgreSQL is bound exclusively to the VPN interface (`10.0.0.3:5432`) and is never exposed on a public address (PR [#99](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/99)). The `/metrics` endpoint is restricted by Nginx to the VPN subnet (`10.0.0.0/28`), preventing external clients from being able to reach it (PR [#58](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/58)). All public traffic is TLS-terminated at Nginx using Let's Encrypt certificates, with HTTP unconditionally redirected to HTTPS (PR [#51](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/51)).
 
 #### Image Hardening
+
 The production Docker image uses a multi-stage build: an SDK stage for building and publishing, and a minimal Alpine runtime stage for deployment. This reduces the attack surface of the deployed container by excluding build tooling from the final image (PR [#46](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/46)). SonarCloud runs on every pull request and flags security hotspots for review. One such hotspot led directly to a Dockerfile fix where the entire source directory was being copied into the published output instead of only the relevant files (PR [#96](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/96)).
 
 ### 2.5 Availability and Scaling
-*Author(s): *
+*Author(s): Rasmus Alexander Christiansen*
 
 <!-- Describe how you handle availability and scaling
      (e.g. load balancing, horizontal scaling, health checks, rolling deployments). -->
@@ -252,7 +262,7 @@ Traffic is distributed across two application instances behind an Nginx load bal
 #### Health Checks and Automatic Recovery
 The application container uses a `depends_on` health check against PostgreSQL (`pg_isready`, 10-second interval, 5 retries) before starting, preventing connection errors at boot. All production containers use `restart: unless-stopped`, so the stack recovers automatically from crashes or unplanned reboots (PR [#74](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/74)). 
 
-##### Data Persistence and Horizontal Scaling
+#### Data Persistence and Horizontal Scaling
 The PostgreSQL container stores its data in a mounted volume, that is external to the container. This ensures that our data persists independently of the container lifecycle. Horizontal scaling was demonstrated by adding `app-node-3` to the existing single-node setup, requiring updates to the Nginx upstream config and the CD deployment workflow (PR [#112](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/112)). Infrastructure as Code Python Scripts using the Hetzner Cloud API allow new app server nodes to be provisioned and configured consistently without manual steps (PR [#103](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/103)).
 
 ---
@@ -260,7 +270,7 @@ The PostgreSQL container stores its data in a mounted volume, that is external t
 ## 3. Reflection Perspective
 
 ### 3.1 Evolution and Refactoring
-*Author(s):* Jakob Sønder
+*Author(s): Jakob Sønder*
 
 <!-- Describe the biggest challenges encountered when evolving and refactoring the system.
      How were they solved? Link to relevant commits, issues, or PRs. -->
@@ -305,6 +315,7 @@ the network settings tool on the VPS.
 
 [Issue link](https://github.com/RonoITU/itu-devops2026-jackhammers/issues/101)
 
+<<<<<<< report/shorter-3.2
 As our production database grew in size, our background routine to update metrics 
 for BI turned out to be severely inefficient. 
 From the graphs on the BI dashboard and stats from the VPS itself, 
@@ -314,9 +325,15 @@ As a first measure, we made it possible to disable metrics for
 replica app containers [PR link](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/102). 
 Then on a slightly longer term, we refactored the background routine to 
 have a more acceptable computational complexity [PR link](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/105). 
+=======
+As our production database grew in size, our background routine to update metrics for BI turned out to be severely inefficient. 
+From the graphs on the BI dashboard and stats from the VPS itself, we could tell that the background routine would pin a vCPU core to 100% for 45 minutes to update the metrics once. 
+As a first measure, we made it possible to disable metrics for replica app containers (PR [#102](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/102)). 
+Then on a slightly longer term, we refactored the background routine to have a more acceptable computational complexity (PR [#105](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/105)). 
+>>>>>>> main
 
 ### 3.3 Maintenance
-*Author(s):* Jakob Sønder
+*Author(s): Jakob Sønder*
 
 <!-- Describe challenges related to maintaining the system over the term
      (dependency updates, technical debt, documentation, etc.).
@@ -336,7 +353,7 @@ Another example, was maintenance challenges involving the move to a smaller Alpi
 ---
 
 ## 4. Use of Generative AI
-*Author(s):* Rasmus
+*Author(s): Rasmus Alexander Christiansen*
 
 **GitHub Copilot** was used to assist with boilerplate code generation throughout development. It provided inline auto-completion that often matched the intended behavior being implemented, and helped untangle unfamiliar functionality across the broader codebase. This sped up the coding process significantly, particularly for repetitive or structurally predictable code.
 
@@ -362,3 +379,6 @@ we had to scale up our primary server (`devops-serv1`) as the combined load from
 |--------|---------|---------|---------|
 | € 2.69 | € 14.71 | € 26.76 | € 30.63 |
 | Start of sim with 2 vCPU cost-optimal | Scale app to 4 vCPU, monitoring VPS 2 vCPU cost-optimal, floating IP | Replica instance with 2 vCPU regular tier, general price increases on Hetzner | Full month cloud cost |
+
+## Appendix B. Local execution of test suite in JetBrains Rider
+![Shows local execution of test suite](./images/tests-in_rider.png)
