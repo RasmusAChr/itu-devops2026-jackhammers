@@ -61,7 +61,6 @@ header-includes: |
   \restoregeometry
 \end{titlepage}
 ```
-
 ```{=latex}
 \newpage
 ```
