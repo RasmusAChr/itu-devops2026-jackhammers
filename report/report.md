@@ -338,8 +338,8 @@ Another example, was maintenance challenges involving the move to a smaller Alpi
 <!-- Reflect on the "DevOps" style of your work. What did you do differently compared to
      previous development projects? What worked well and what did not? -->
 
-All of us authors has taken the former class of BDSA also by the teacher Helge.
-Prior to this course we had used fundemental and very basic cloud features.
+Prior to this in the BDSA course we had used fundamental and very basic cloud features.
+Trunk based development was chosen style and how we understood and acted as a developer team.
 We had an ASP.NET Core app using SQLite, that acted as one monolith and we were only able to deploy as an Azure App Service.
 The Azure App Sevice did many DevOps tasks, which we didn't at the time understood in background, abstraced away from us.
 
