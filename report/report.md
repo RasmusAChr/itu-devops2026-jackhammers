@@ -259,7 +259,7 @@ Logs are collected from Docker containers on each VPS using Loki and Prometheus.
 This was solved in PR [#8](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/8). We wanted to prepare for the possibility of a production setup, where multiple containers or applications can connect to the same database over a network. The biggest challenge was that earlier EF Core migrations were created for SQLite specifically. This meant migrations had to start over. Since the switch was done before production, major issues were avoided (see [docs](https://github.com/RonoITU/itu-devops2026-jackhammers/blob/main/docs/Switch-to-postgres.md) for solution considerations, if we had been in production).
 
 ### 3.2 Operation
-*Author(s): *
+*Author(s): Ronas Olsen*
 
 <!-- Describe the biggest operational challenges and how they were resolved.
      Link to relevant incidents, runbooks, or monitoring alerts. -->
