@@ -12,6 +12,11 @@ header-includes: |
   \makeatletter
   \renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{-3.25ex\@plus -1ex \@minus -.2ex}{1em}{\normalfont\normalsize\bfseries}}
   \makeatother
+  \usepackage{sectsty}
+  \sectionfont{\fontsize{20}{24}\selectfont\bfseries}
+  \subsectionfont{\fontsize{16}{20}\selectfont\bfseries}
+  \subsubsectionfont{\fontsize{13}{16}\selectfont\bfseries}
+  \paragraphfont{\fontsize{11}{14}\selectfont\bfseries}
 
 ---
 
