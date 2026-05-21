@@ -212,7 +212,7 @@ Grafana is setup to poll for this data as needed for dashboard information on ou
 This is done on a system monitoring dashboard and a business intelligence (BI) dashboard. 
 
 The most important metrics on the monitoring dashboard are HTTP traffic, error rate, request rate, latency, memory and CPU usage.
-In the BI dashboard, the hightlights are a top 10 most followed, total users versus active users, total messages and avarage followers per user. (See [logging-dashboard.gif](images/logging-dashboard.gif) and [monitoring-dashboard.gif](images/monitoring-dashboard.gif) for reference.)
+In the BI dashboard, the hightlights are a top 10 most followed, total users versus active users, total messages and avarage followers per user. (See [logging-dashboard.gif](https://github.com/RonoITU/itu-devops2026-jackhammers/blob/main/report/images/logging-dashboard.gif) and [monitoring-dashboard.gif](https://github.com/RonoITU/itu-devops2026-jackhammers/blob/main/report/images/monitoring-dashboard.gif) for reference.)
 
 
 <!-- Describe how you monitor your system and what precisely you monitor
@@ -224,7 +224,7 @@ In the BI dashboard, the hightlights are a top 10 most followed, total users ver
 <!-- Describe what you log in your system, how logs are collected, aggregated,
      and queried (e.g. ELK stack, Loki/Grafana, Fluentd). -->
 
-Logs are collected from Docker containers on each VPS using Loki and Prometheus. The standard outputs from each container are directed to an instance of Prometheus. Loki running on the monitoring server collects data from these for Grafana to access as needed for dashboards or for Drilldown. All log entries have a UTC timestamp appended automatically. (See [logging-dashboard.gif](images/logging-dashboard.gif) for reference.)
+Logs are collected from Docker containers on each VPS using Loki and Prometheus. The standard outputs from each container are directed to an instance of Prometheus. Loki running on the monitoring server collects data from these for Grafana to access as needed for dashboards or for Drilldown. All log entries have a UTC timestamp appended automatically. (See [logging-dashboard.gif](https://github.com/RonoITU/itu-devops2026-jackhammers/blob/main/report/images/logging-dashboard.gif) for reference.)
 
 ### 2.4 Security Hardening
 *Author(s): *
@@ -252,7 +252,7 @@ Logs are collected from Docker containers on each VPS using Loki and Prometheus.
 
  This was solved in PR [#2](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/2) and [#3](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/3). A working ASP.NET application meeting similar requirements was utilized [^1]. All dependencies were upgraded to target the newest long-term ASP.NET version, .NET 10.
 
-  [^1]: link to ASP.NET project: https://github.com/ITU-BDSA2024-GROUP7/Chirp
+  [^1]: link to ASP.NET project: https://github.com/RasmusAChr/Chirp
 
 #### Switching from SQLite to PostgreSQL:
 
