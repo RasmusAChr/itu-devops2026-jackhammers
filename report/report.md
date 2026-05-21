@@ -238,6 +238,15 @@ Logs are collected from Docker containers on each VPS using Loki and Prometheus.
 <!-- Describe how you handle availability and scaling
      (e.g. load balancing, horizontal scaling, health checks, rolling deployments). -->
 
+#### Load Balancing and Failover  
+Traffic is distributed across two application instances behind an Nginx load balancer. `app-node-3` carries the majority of requests (`weight=2`), while the primary node `devops-serv1` handles the remainder (`weight=1`). Nginx is configures with `max_fails=2` and `fail_timeout=30s` on each upstream entry, so a failing node is automatically removed from rotation until it recovers (PR [#112](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/112), [#51](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/51)).
+
+#### Health Checks and Automatic Recovery
+The application container uses a `depends_on` health check against PostgreSQL (`pg_isready`, 10-second interval, 5 retries) before starting, preventing connection errors at boot. All production containers use `restart: unless-stopped`, so the stack recovers automatically from crashes or unplanned reboots (PR [#74](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/74)). 
+
+##### Data Persistence and Horizontal Scaling
+PostgreSQL data is stored on a Hetzner volume mounted into the container, ensuring data persists independently of the container lifecycle. Horizontal scaling was demonstrated by adding `app-node-3` to the existing single-node setup, requiring updates to the Nginx upstream config and the CD deployment workflow (PR [#112](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/112)). Infrastructure as Code Python Scripts using the Hetzner Cloud API allow new app server nodes to be provisioned and configured reproducibly without manual steps (PR [#103](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/103)).
+
 ---
 
 ## 3. Reflection Perspective
