@@ -81,6 +81,10 @@ This section describes the overall system architecture of MiniTwit, including ho
 
 ![Diagram of the system architecture](images/architecture-diagram.png)
 
+```{=latex}
+\newpage
+```
+
 MiniTwit is deployed across three Hetzner Cloud VPS nodes connected via a virtual private network (10.0.0.0/28).
 
 **devops-serv1 (10.0.0.3)** is the primary node. Nginx runs here as the sole public entry point, handling TLS termination via Let's Encrypt, redirects HTTP traffic to HTTPS, and weighted load balancing across both app nodes. The primary application instance serves web UI and REST API traffic and exposes a `/metrics` endpoint for Prometheus. PostgreSQL 15 hosts the shared database for all application data. Promtail runs as a log shipping agent, collecting Docker container logs from this node and forwarding them to Loki on devops-serv2.  
@@ -149,6 +153,9 @@ The diagram below illustrates the relationships between the key technologies acr
 | Testcontainers | Spins up a PostgreSQL instance for tests |
 | coverlet | Code coverage collection |
 
+```{=latex}
+\newpage
+```
 
 ### 1.3 Current State of the System
 *Author(s): Rasmus Christiansen*
@@ -165,6 +172,10 @@ The project was inherited from a 1.5-year-old codebase originally written by thi
 
 The overall results show 1 security issue, 41 reliability issues, 106 maintainability issues, 75.4% test coverage, and 8.7% code duplication. There are 0 security hotspots and all hotspots have been reviewed.
 
+```{=latex}
+\newpage
+```
+
 The Issues view illustrates what this visibility looks like in practice:
 
 ![SonarCloud issues](images/sonarcloud-issues.png)
@@ -175,7 +186,9 @@ SonarCloud surfaces concrete, prioritised issues directly tied to source locatio
 
 Codacy runs as a secondary static analysis tool in the CI pipeline alongside SonarCloud, providing an independent second opinion on code quality. It does not currently expose a public dashboard, but its results are available in the pipeline logs on every run.
 
----
+```{=latex}
+\newpage
+```
 
 ## 2. Process' Perspective
 
@@ -185,8 +198,6 @@ Codacy runs as a secondary static analysis tool in the CI pipeline alongside Son
 <!-- Describe and illustrate all stages and tools in your CI/CD pipeline, including how
      code is built, tested, and deployed/released to production.
      Include a diagram if helpful, e.g.: ![CI/CD Pipeline](images/cicd_pipeline.png) -->
-
-![Diagram of the CI/CD Pipeline (excalidraw.com)](images/ci-cd-diagram.png)
 
 The source code is hosted on GitHub.
 We follow a modified GitFlow branching strategy: Feature development on a `develop` branch and feature branches, but without the use of release branches.
@@ -207,6 +218,8 @@ To deploy a new release, the developer must first assert the new commits on `dev
 Merging into `main` triggers the CD actions. A new Docker image is built and uploaded to Docker Hub.
 The action runner then connects to our servers to recreate and restart the containers, using the new release image.
 Finally, the new version gets tagged and released on our GitHub repository.
+
+![Diagram of the CI/CD Pipeline (excalidraw.com)](images/ci-cd-diagram.png)
 
 ### 2.2 Monitoring
 *Author(s): Ronas Olsen, Jacob Sponholtz and Rasmus Christiansen*
@@ -247,6 +260,10 @@ Network-level isolation is layered across the stack. PostgreSQL is bound exclusi
 #### Image Hardening
 
 The production Docker image uses a multi-stage build: an SDK stage for building and publishing, and a minimal Alpine runtime stage for deployment. This reduces the deployed container’s attack surface by omitting build tools from the final image (PR [#46](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/46)). SonarCloud runs on every pull request and flags security hotspots, one of which led to a Dockerfile fix: we had been copying the entire source directory into the published output instead of only the necessary files (PR [#96](https://github.com/RonoITU/itu-devops2026-jackhammers/pull/96)).
+
+```{=latex}
+\newpage
+```
 
 ### 2.5 Availability and Scaling
 *Author(s): Rasmus Christiansen*
